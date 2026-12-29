@@ -22,7 +22,7 @@ class CivilizationsModel(BaseModel):
 
     uniqueUnit: typing.List[str]
     uniqueTech: typing.List[str]
-    uniqueBuilding: typing.Optional[typing.List[str]]
+    uniqueBuilding: typing.Optional[typing.List[str]] = None
 
     bonus: typing.List[str]
     teamBonus: str

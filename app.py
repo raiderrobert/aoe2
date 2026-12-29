@@ -1,9 +1,10 @@
 from starlette.applications import Starlette
 from starlette.config import Config
-from starlette.graphql import GraphQLApp
+from starlette.routing import Route
+from starlette_graphene3 import GraphQLApp, make_graphiql_handler
 
 from core import graphql
 
 config = Config(".env")
-app = Starlette(debug=True)
-app.add_route("/", GraphQLApp(schema=graphql.schema))
+graphql_app = GraphQLApp(schema=graphql.schema, on_get=make_graphiql_handler())
+app = Starlette(debug=True, routes=[Route("/", graphql_app)])
